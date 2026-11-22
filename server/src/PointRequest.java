@@ -74,7 +74,7 @@ public record PointRequest(int x, BigDecimal y, BigDecimal r) {
 
     private static int parseX(String value) {
         try {
-            if (!value.matches("-?\\d+")) {
+            if (!value.matches("[+-]?\\d+")) {
                 throw new NumberFormatException();
             }
             int x = Integer.parseInt(value);
@@ -89,7 +89,7 @@ public record PointRequest(int x, BigDecimal y, BigDecimal r) {
 
     private static BigDecimal parseDecimal(String value) {
         String normalized = value.replace(',', '.');
-        if (!normalized.matches("-?\\d+(\\.\\d+)?")) {
+        if (!normalized.matches("[+-]?(\\d+(\\.\\d*)?|\\.\\d+)")) {
             throw new IllegalArgumentException("Y and R must be decimal numbers");
         }
         try {

@@ -7,72 +7,40 @@
     <style>
         body {
             margin: 0;
-            padding: 32px 20px;
-            background: #151210;
-            color: #fff4df;
-            font-family: Georgia, "Times New Roman", serif;
+            padding: 24px 16px;
+            background: #181818;
+            color: #eee;
+            font-family: Georgia, serif;
             text-align: center;
-        }
-        main {
-            max-width: 960px;
-            margin: 0 auto;
-        }
-        h1 {
-            margin: 16px 0;
-            font-size: 40px;
-        }
-        .cross {
-            margin: 0 0 20px;
-            color: #df967d;
-            font-size: 112px;
-            line-height: 1;
-        }
-        .status {
-            color: #df967d;
-            font-family: Arial, sans-serif;
-            font-size: 14px;
-        }
-        .intro {
-            margin-bottom: 32px;
-            color: #d2c2ad;
             line-height: 1.6;
         }
-        .prayer {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 28px;
-            margin-bottom: 32px;
+        main {
+            max-width: 700px;
+            margin: 0 auto;
         }
-        .prayer section {
-            flex: 1 1 300px;
-            padding: 24px 12px;
-            border-top: 1px solid #9c6552;
-            background: #201b17;
+        .cross {
+            margin: 0;
+            font-size: 100px;
+            line-height: 1;
         }
-        h2 {
-            margin: 0 0 20px;
-            color: #df967d;
-            font-size: 20px;
+        h1 {
+            font-size: 32px;
+        }
+        h2, blockquote {
+            font-size: 18px;
         }
         blockquote {
-            margin: 0;
-            font-size: 20px;
-            line-height: 1.9;
+            margin: 16px 0 32px;
         }
         .latin {
             font-style: italic;
         }
         button {
-            padding: 12px 24px;
-            border: 1px solid #df967d;
-            background: #201b17;
-            color: #fff4df;
+            padding: 10px 18px;
             font-size: 16px;
             cursor: pointer;
         }
         .source {
-            margin-top: 24px;
-            color: #d2c2ad;
             font-size: 13px;
         }
         a {
@@ -83,11 +51,11 @@
 <body>
 <main>
     <p class="cross" aria-hidden="true">✝</p>
-    <p class="status">Ошибка обращения к серверу</p>
+    <p>Ошибка обращения к серверу</p>
     <h1 lang="la">Vade retro, Satana</h1>
-    <p class="intro" id="error-reason" role="status">Сервер не смог обработать запрос. Проверь связь, запуск Java и журнал ошибок Apache.</p>
-    <p class="intro">На всякий случай: молитва</p>
-    <div class="prayer">
+    <p id="error-reason" role="status">Сервер не смог обработать запрос. Проверь связь, запуск Java и журнал ошибок Apache.</p>
+    <p>На всякий случай: молитва</p>
+    <div>
         <section>
             <h2>Латинский текст</h2>
             <blockquote class="latin" lang="la">
