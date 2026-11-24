@@ -15,6 +15,9 @@ public class ServerTest {
         checkPoint("x=0&y=-2.00000000000000000001&r=2", false);
         checkPoint("x=1&y=-0.5&r=2.5", true);
         checkPoint("x=1&y=-0.50000000000000000001&r=2.5", false);
+        checkPoint("R=2.5&y=-0.5&X=1", true);
+        checkPoint("R=2.5&Y=-0.5" + "0".repeat(300) + "1&X=1", false);
+        checkPoint("R=2.5&Y=-0.5" + "0".repeat(4096) + "1&X=1", false);
         checkPoint("x=1&y=0&r=2", true);
         checkPoint("x=1&y=-0.01&r=2", false);
         checkPoint("x=1&y=1&r=3", false);
@@ -26,7 +29,7 @@ public class ServerTest {
             checkPoint("x=-3&y=0&r=" + r, false);
         }
 
-        PointRequest point = PointRequest.parse("r=2%2C5&y=%20-0%2C5%20&%78=1");
+        PointRequest point = PointRequest.parse("r=2%2C5&y=%20-0%2C5%20&%58=1");
         if (point.x() != 1 || point.y().compareTo(new BigDecimal("-0.5")) != 0
                 || point.r().compareTo(new BigDecimal("2.5")) != 0) {
             throw new AssertionError("URL decoding failed");
@@ -42,7 +45,8 @@ public class ServerTest {
                 "x=-4&y=0&r=1", "x=6&y=0&r=1", "x=1.5&y=0&r=1",
                 "x=99999999999999999999&y=0&r=1", "x=0&y=0&r=0",
                 "x=0&y=0&r=4", "x=0&y=0&r=1.1", "x=0&y=0&r=NaN",
-                "x=0&y=0&r=2.50000000000000000001", "x=0&y=0&r=1&%78=1"
+                "x=0&y=0&r=2.50000000000000000001", "x=0&y=0&r=1&%78=1",
+                "x=0&X=1&y=0&r=2"
         }) {
             checkInvalid(query);
         }
